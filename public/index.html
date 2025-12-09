@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Погодный виджет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>Погодный виджет</h1>
+    </header>
+
+    <main class="main-content">
+        <section class="weather-section">
+            <div class="section-header">
+                <h2>Текущая погода</h2>
+                <button id="refreshBtn" class="btn">Обновить</button>
+            </div>
+
+            <div id="weatherCards" class="weather-cards">
+                <!-- Карточки погоды будут здесь -->
+            </div>
+        </section>
+
+        <section class="add-city-section">
+            <h2>Добавить новый город</h2>
+            <form id="addCityForm">
+                <div class="form-group">
+                    <input type="text" id="cityName" placeholder="Название города" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="number" id="temperature" placeholder="Температура (20)">
+                    </div>
+                    <div class="form-group">
+                        <select id="weather">
+                            <option value="солнце">Солнечно ☀️</option>
+                            <option value="облачно">Облачно ⛅</option>
+                            <option value="дождь">Дождь 🌧️</option>
+                            <option value="гроза">Гроза ⛈️</option>
+                            <option value="снег">Снег ❄️</option>
+                            <option value="туман">Туман 🌫️</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="number" id="humidity" placeholder="Влажность % (50)">
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="windSpeed" placeholder="Скорость ветра (3)">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="windDirection" placeholder="Направление ветра (C)">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Добавить город</button>
+            </form>
+        </section>
+
+        <section class="api-info">
+            <h2>API</h2>
+            <div class="endpoints">
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/weather</code>
+                    <span>Получить все данные</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span>
+                    <code>/api/weather/:city</code>
+                    <span>Получить данные по городу</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span>
+                    <code>/api/weather</code>
+                    <span>Добавить новый город</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method put">PUT</span>
+                    <code>/api/weather/:city</code>
+                    <span>Обновить данные города</span>
+                </div>
+                <div class="endpoint">
+                    <span class="method delete">DELETE</span>
+                    <code>/api/weather/:city</code>
+                    <span>Удалить город</span>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
